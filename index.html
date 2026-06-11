@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiniela Mundial 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#0a0e0a;--paper:#f4f1e8;--pitch:#1d6b3f;--pitch-dark:#13502e;--grass:#2f9c5c;--line:#e8e3d4;--gold:#d4a017;--bronze:#b06a2e;--red:#c8412e;--shadow:rgba(10,14,10,.18)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:'Archivo',sans-serif;line-height:1.45;background-image:radial-gradient(circle at 12% 8%, rgba(47,156,92,.06), transparent 40%),radial-gradient(circle at 88% 92%, rgba(212,160,23,.06), transparent 40%);min-height:100vh}
+  header{background:var(--ink);color:var(--paper);padding:18px 22px;position:sticky;top:0;z-index:50;box-shadow:0 4px 24px var(--shadow);border-bottom:3px solid var(--gold)}
+  .head-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:baseline;gap:12px}
+  .brand h1{font-family:'Archivo Black',sans-serif;font-size:clamp(20px,4vw,30px);letter-spacing:-.02em;text-transform:uppercase}
+  .brand .yr{font-family:'Space Mono',monospace;color:var(--gold);font-weight:700;font-size:clamp(20px,4vw,30px)}
+  .countdown{font-family:'Space Mono',monospace;font-size:13px;color:#cfcabb;letter-spacing:.04em}
+  .countdown b{color:var(--grass)}
+  .playerbar{max-width:1180px;margin:22px auto 0;padding:0 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .playerbar label{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+  select,input[type=text]{font-family:'Archivo',sans-serif;font-size:15px;padding:9px 12px;border:2px solid var(--ink);background:#fff;border-radius:8px;font-weight:600}
+  select:focus,input:focus{outline:3px solid var(--gold);outline-offset:1px}
+  .btn{font-family:'Archivo',sans-serif;font-weight:700;font-size:14px;padding:9px 16px;border:2px solid var(--ink);border-radius:8px;cursor:pointer;background:var(--ink);color:var(--paper);transition:transform .08s ease;text-transform:uppercase;letter-spacing:.04em}
+  .btn:hover{transform:translateY(-1px)} .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:#fff;color:var(--ink)} .btn.gold{background:var(--gold);border-color:var(--gold);color:var(--ink)} .btn.red{background:var(--red);border-color:var(--red);color:#fff}
+  main{max-width:1180px;margin:0 auto;padding:26px 22px 90px}
+  .intro{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:20px 22px;margin-bottom:14px;box-shadow:6px 6px 0 var(--ink)}
+  .intro h2{font-family:'Archivo Black',sans-serif;font-size:19px;text-transform:uppercase;margin-bottom:6px}
+  .intro p{font-size:14.5px;color:#33392f}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;font-family:'Space Mono',monospace}
+  .legend span b{color:var(--pitch)}
+  .tag{display:inline-block;background:var(--pitch);color:#fff;font-family:'Space Mono',monospace;font-size:11px;padding:3px 9px;border-radius:20px;margin-top:10px;letter-spacing:.05em}
+  .section-title{font-family:'Archivo Black',sans-serif;text-transform:uppercase;font-size:22px;letter-spacing:-.01em;margin:34px 0 16px;display:flex;align-items:center;gap:12px}
+  .section-title::after{content:"";flex:1;height:3px;background:var(--ink)}
+  .groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  .group{background:#fff;border:2px solid var(--ink);border-radius:12px;overflow:hidden;box-shadow:4px 4px 0 var(--ink)}
+  .group-head{background:var(--pitch);color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;background-image:repeating-linear-gradient(90deg, var(--pitch) 0 28px, var(--pitch-dark) 28px 56px)}
+  .group-head h3{font-family:'Archivo Black',sans-serif;font-size:15px;text-transform:uppercase;letter-spacing:.04em}
+  .group-head .gstatus{font-family:'Space Mono',monospace;font-size:11px}
+  .group-body{padding:10px 12px}
+  .match{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:13px}
+  .match:last-of-type{border-bottom:none}
+  .match .home{flex:1;text-align:right;font-weight:600}
+  .match .away{flex:1;text-align:left;font-weight:600}
+  .sigbox{display:flex;border:2px solid var(--ink);border-radius:6px;overflow:hidden;flex-shrink:0}
+  .sigbox button{border:none;background:#fff;font-family:'Space Mono',monospace;font-weight:700;font-size:12px;width:26px;height:26px;cursor:pointer;border-right:1px solid var(--ink);padding:0}
+  .sigbox button:last-child{border-right:none}
+  .sigbox button.on{background:var(--ink);color:var(--paper)}
+  .sigbox button.on.x{background:var(--gold);color:var(--ink)}
+  .standings{margin-top:10px;border-top:2px solid var(--ink);padding-top:8px}
+  .standings table{width:100%;border-collapse:collapse;font-size:12px}
+  .standings td,.standings th{padding:3px 5px;text-align:center}
+  .standings th{font-size:10px;text-transform:uppercase;color:#6a7264;font-family:'Space Mono',monospace}
+  .standings td.tm{text-align:left;font-weight:600}
+  .standings tr.q1 td{background:rgba(212,160,23,.20)}
+  .standings tr.q2 td{background:rgba(47,156,92,.16)}
+  .standings tr.q3 td{background:rgba(176,106,46,.14)}
+  .standings .pos{font-family:'Space Mono',monospace;color:#9aa093}
+  .thirds-panel{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:16px 18px;box-shadow:4px 4px 0 var(--ink);margin-bottom:8px}
+  .thirds-panel h3{font-family:'Archivo Black',sans-serif;font-size:14px;text-transform:uppercase;margin-bottom:10px}
+  .thirds-grid{display:flex;flex-wrap:wrap;gap:8px}
+  .third-chip{background:rgba(176,106,46,.14);border:1.5px solid var(--bronze);border-radius:20px;padding:5px 12px;font-size:12.5px;font-weight:600;font-family:'Space Mono',monospace}
+  .third-chip.out{opacity:.4;background:#eee;border-color:#bbb;text-decoration:line-through}
+  .warn{font-size:12px;color:var(--red);margin-top:8px;font-family:'Space Mono',monospace}
+  .bracket{display:flex;gap:14px;overflow-x:auto;padding-bottom:14px}
+  .round{min-width:210px;flex-shrink:0}
+  .round h4{font-family:'Space Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--pitch);margin-bottom:10px;border-bottom:2px solid var(--ink);padding-bottom:4px}
+  .tie{background:#fff;border:2px solid var(--ink);border-radius:9px;margin-bottom:10px;overflow:hidden;box-shadow:3px 3px 0 var(--ink)}
+  .tie .tiehdr{font-family:'Space Mono',monospace;font-size:9.5px;color:#9aa093;padding:3px 8px 0;text-transform:uppercase}
+  .tie button{display:block;width:100%;text-align:left;border:none;background:#fff;padding:7px 10px;font-family:'Archivo',sans-serif;font-size:13px;font-weight:600;cursor:pointer;border-bottom:1px solid var(--line)}
+  .tie button:last-child{border-bottom:none}
+  .tie button:hover{background:#f7f4ea}
+  .tie button.adv{background:var(--pitch);color:#fff}
+  .tie button.placeholder{color:#b3b8aa;font-style:italic;cursor:default;font-weight:400}
+  .champ-box{background:var(--gold);border:2px solid var(--ink);border-radius:9px;padding:14px;text-align:center;box-shadow:3px 3px 0 var(--ink)}
+  .champ-box .lbl{font-family:'Space Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+  .champ-box .name{font-family:'Archivo Black',sans-serif;font-size:17px;margin-top:4px;text-transform:uppercase}
+  .saved{margin-top:40px}
+  table.savedtbl{width:100%;border-collapse:collapse;background:#fff;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+  .savedtbl th,.savedtbl td{padding:10px 12px;text-align:left;font-size:13px;border-bottom:1px solid var(--line)}
+  .savedtbl th{background:var(--ink);color:var(--paper);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+  .savedtbl tr:last-child td{border-bottom:none}
+  .savedtbl td.champ{font-weight:700;color:var(--pitch)}
+  .empty{color:#8a8f80;font-style:italic;padding:14px 2px;font-size:14px}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120%);background:var(--ink);color:var(--paper);padding:12px 22px;border-radius:30px;font-weight:700;box-shadow:0 8px 30px var(--shadow);z-index:100;transition:transform .3s cubic-bezier(.2,1.4,.4,1);font-size:14px}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  footer{text-align:center;font-size:12px;color:#8a8f80;padding:0 22px 40px;font-family:'Space Mono',monospace}
+  @media(max-width:560px){main{padding:20px 14px 80px}header{padding:14px 16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-inner">
+    <div class="brand"><h1>Quiniela Mundial</h1><span class="yr">'26</span></div>
+    <div class="countdown" id="countdown">Calculando…</div>
+  </div>
+</header>
+
+<div class="playerbar">
+  <label for="player">Participante:</label>
+  <select id="player"><option value="">— Nuevo —</option></select>
+  <input type="text" id="newname" placeholder="Tu nombre…" maxlength="22">
+  <button class="btn ghost" id="loadbtn">Cargar</button>
+  <button class="btn red" id="delbtn" style="display:none">Borrar</button>
+</div>
+
+<main>
+  <section class="intro">
+    <h2>Predice tu Mundial — formato oficial 48 selecciones</h2>
+    <p>Marca el signo de cada partido de grupos: <b>1</b> gana el de la izquierda, <b>X</b> empate, <b>2</b> el de la derecha. Las tablas se calculan solas y resaltan 1.º, 2.º y, según los puntos de todos los grupos, los <b>8 mejores terceros</b>. El cuadro eliminatorio usa los cruces oficiales de la FIFA (dieciseisavos → octavos → cuartos → semis → final). Toca quién avanza en cada llave.</p>
+    <div class="legend">
+      <span><b>1</b> local · <b>X</b> empate · <b>2</b> visitante</span>
+      <span>🟡 1.º &nbsp; 🟢 2.º &nbsp; 🟤 mejor 3.º</span>
+    </div>
+    <span class="tag">11 jun – 19 jul · USA · México · Canadá · 104 partidos</span>
+  </section>
+
+  <h2 class="section-title">Fase de Grupos</h2>
+  <div class="groups" id="groups"></div>
+
+  <h2 class="section-title">Mejores Terceros</h2>
+  <div class="thirds-panel" id="thirdsPanel"></div>
+
+  <h2 class="section-title">Eliminación Directa</h2>
+  <p style="font-size:13.5px;color:#33392f;margin:-6px 0 16px">Cruces oficiales FIFA. Toca quién avanza en cada llave, ronda tras ronda. <b>Desliza en horizontal</b> para ver todas las rondas.</p>
+  <div class="bracket" id="bracket"></div>
+
+  <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap">
+    <button class="btn gold" id="savebtn">💾 Guardar pronóstico</button>
+    <button class="btn ghost" id="clearbtn">Limpiar todo</button>
+  </div>
+
+  <section class="saved">
+    <h2 class="section-title">Pronósticos guardados</h2>
+    <div id="savedwrap"></div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+<footer>Cuadro y cruces oficiales FIFA World Cup 2026. La asignación de terceros respeta los grupos de origen permitidos por slot. Casillas "Repesca interc." por confirmar.</footer>
+
+<script>
+/* ===== DATOS ===== */
+const GROUPS = {
+  A:["México","Sudáfrica","Corea del Sur","Rep. Checa"],
+  B:["Canadá","Suiza","Catar","Bosnia y Herzegovina"],
+  C:["Brasil","Marruecos","Escocia","Haití"],
+  D:["Estados Unidos","Paraguay","Australia","Turquía"],
+  E:["Alemania","Ecuador","Costa de Marfil","Curazao"],
+  F:["Países Bajos","Japón","Túnez","Suecia"],
+  G:["Bélgica","Egipto","Irán","Nueva Zelanda"],
+  H:["España","Uruguay","Arabia Saudí","Cabo Verde"],
+  I:["Francia","Senegal","Noruega","Repesca interc. 2"],
+  J:["Argentina","Austria","Argelia","Jordania"],
+  K:["Portugal","Colombia","Uzbekistán","Repesca interc. 1"],
+  L:["Inglaterra","Croacia","Panamá","Ghana"]
+};
+const GL = Object.keys(GROUPS);
+const FIXTURE=[[0,1],[2,3],[0,2],[3,1],[3,0],[1,2]];
+const STORE_KEY="quiniela_mundial_2026_v3";
+let STATE={sig:{},adv:{}};
+
+/* Cruces oficiales de 16avos (partidos 73-88).
+   tipo: "pos" = posición fija (ej 1A); "third" = mejor tercero de uno de los grupos listados */
+const R16 = [
+  {m:73, a:{t:"pos",p:"2A"}, b:{t:"pos",p:"2B"}},
+  {m:74, a:{t:"pos",p:"1E"}, b:{t:"third",g:["A","B","C","D","F"]}},
+  {m:75, a:{t:"pos",p:"1F"}, b:{t:"pos",p:"2C"}},
+  {m:76, a:{t:"pos",p:"1C"}, b:{t:"pos",p:"2F"}},
+  {m:77, a:{t:"pos",p:"1I"}, b:{t:"third",g:["C","D","F","G","H"]}},
+  {m:78, a:{t:"pos",p:"2E"}, b:{t:"pos",p:"2I"}},
+  {m:79, a:{t:"pos",p:"1A"}, b:{t:"third",g:["C","E","F","H","I"]}},
+  {m:80, a:{t:"pos",p:"1L"}, b:{t:"third",g:["E","H","I","J","K"]}},
+  {m:81, a:{t:"pos",p:"1D"}, b:{t:"third",g:["B","E","F","I","J"]}},
+  {m:82, a:{t:"pos",p:"1G"}, b:{t:"third",g:["A","E","H","I","J"]}},
+  {m:83, a:{t:"pos",p:"2K"}, b:{t:"pos",p:"2L"}},
+  {m:84, a:{t:"pos",p:"1H"}, b:{t:"pos",p:"2J"}},
+  {m:85, a:{t:"pos",p:"1B"}, b:{t:"third",g:["E","F","G","I","J"]}},
+  {m:86, a:{t:"pos",p:"1J"}, b:{t:"pos",p:"2H"}},
+  {m:87, a:{t:"pos",p:"1K"}, b:{t:"third",g:["D","E","I","J","L"]}},
+  {m:88, a:{t:"pos",p:"2D"}, b:{t:"pos",p:"2G"}}
+];
+/* Octavos a final: cada partido toma ganadores de dos partidos previos */
+const LATER = [
+  {m:89,a:74,b:77},{m:90,a:73,b:75},{m:91,a:76,b:78},{m:92,a:79,b:80},
+  {m:93,a:83,b:84},{m:94,a:81,b:82},{m:95,a:86,b:88},{m:96,a:85,b:87}, // octavos
+  {m:97,a:89,b:90},{m:98,a:93,b:94},{m:99,a:91,b:92},{m:100,a:95,b:96}, // cuartos
+  {m:101,a:97,b:98},{m:102,a:99,b:100}, // semis
+  {m:104,a:101,b:102} // final (103 es 3er puesto, lo omitimos)
+];
+const ROUND_LABEL={16:"16avos",8:"Octavos",4:"Cuartos",2:"Semifinal",1:"Final"};
+
+/* ===== COUNTDOWN ===== */
+function tickCountdown(){
+  const k=new Date("2026-06-11T20:00:00"),n=new Date(),d=k-n,el=document.getElementById("countdown");
+  if(d<=0){el.innerHTML="⚽ ¡El Mundial ha comenzado!";return;}
+  el.innerHTML=`Arranca en <b>${Math.floor(d/864e5)}d ${Math.floor(d%864e5/36e5)}h ${Math.floor(d%36e5/6e4)}m</b>`;
+}
+tickCountdown();setInterval(tickCountdown,30000);
+
+/* ===== GRUPOS ===== */
+function buildGroups(){
+  const wrap=document.getElementById("groups");wrap.innerHTML="";
+  Object.entries(GROUPS).forEach(([g,teams])=>{
+    let mh="";
+    FIXTURE.forEach(([hi,ai],mi)=>{
+      mh+=`<div class="match"><span class="home">${teams[hi]}</span>
+        <div class="sigbox" data-key="${g+mi}"><button data-sig="1">1</button><button data-sig="X" class="x">X</button><button data-sig="2">2</button></div>
+        <span class="away">${teams[ai]}</span></div>`;
+    });
+    const div=document.createElement("div");div.className="group";
+    div.innerHTML=`<div class="group-head"><h3>Grupo ${g}</h3><span class="gstatus" data-status="${g}">0/6</span></div>
+      <div class="group-body">${mh}<div class="standings" data-stand="${g}"></div></div>`;
+    wrap.appendChild(div);
+  });
+  wrap.querySelectorAll(".sigbox button").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const box=btn.parentElement,key=box.dataset.key,sig=btn.dataset.sig;
+      if(STATE.sig[key]===sig)delete STATE.sig[key];else STATE.sig[key]=sig;
+      renderSigBox(box);refreshAll();
+    });
+  });
+}
+function renderSigBox(box){
+  const cur=STATE.sig[box.dataset.key];
+  box.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.sig===cur));
+}
+function computeStandings(g){
+  const teams=GROUPS[g];
+  const t=teams.map((name,i)=>({name,pts:0,wins:0,seed:i,group:g,played:0}));
+  FIXTURE.forEach(([hi,ai],mi)=>{
+    const sig=STATE.sig[g+mi];if(!sig)return;
+    t[hi].played++;t[ai].played++;
+    if(sig==="1"){t[hi].pts+=3;t[hi].wins++;}
+    else if(sig==="2"){t[ai].pts+=3;t[ai].wins++;}
+    else{t[hi].pts++;t[ai].pts++;}
+  });
+  return t.sort((a,b)=> b.pts-a.pts || b.wins-a.wins || a.seed-b.seed);
+}
+let STAND={}; // cache
+function recomputeAllStandings(){
+  STAND={};GL.forEach(g=>STAND[g]=computeStandings(g));
+}
+function renderGroupTables(){
+  GL.forEach(g=>{
+    const s=STAND[g];
+    const filled=FIXTURE.filter((_,mi)=>STATE.sig[g+mi]).length;
+    document.querySelector(`[data-status="${g}"]`).textContent=`${filled}/6`;
+    const thirdsSet=window.__bestThirds||new Set();
+    let rows=s.map((x,i)=>{
+      let cls=i===0?'q1':i===1?'q2':(i===2&&thirdsSet.has(g))?'q3':'';
+      return `<tr class="${cls}"><td class="pos">${i+1}</td><td class="tm">${x.name}</td><td>${x.pts}</td></tr>`;
+    }).join("");
+    document.querySelector(`[data-stand="${g}"]`).innerHTML=`<table><thead><tr><th>#</th><th>Equipo</th><th>Pts</th></tr></thead><tbody>${rows}</tbody></table>`;
+  });
+}
+
+/* ===== MEJORES TERCEROS ===== */
+function computeBestThirds(){
+  // todos los terceros con su grupo
+  const thirds=GL.map(g=>({...STAND[g][2]}));
+  // ordenar: pts, wins, seed(menor=cabeza de bombo)  (sin goles porque es 1/X/2)
+  thirds.sort((a,b)=> b.pts-a.pts || b.wins-a.wins || a.seed-b.seed);
+  const best8=thirds.slice(0,8);
+  return {best8, all:thirds};
+}
+const THIRD_SLOTS={ // slot(partido) -> grupos permitidos
+  74:["A","B","C","D","F"],77:["C","D","F","G","H"],79:["C","E","F","H","I"],
+  80:["E","H","I","J","K"],81:["B","E","F","I","J"],82:["A","E","H","I","J"],
+  85:["E","F","G","I","J"],87:["D","E","I","J","L"]
+};
+function assignThirds(groupsOfThirds){
+  const slots=Object.keys(THIRD_SLOTS).map(Number);
+  const used={},result={};
+  function bt(i){
+    if(i===groupsOfThirds.length)return true;
+    const g=groupsOfThirds[i];
+    for(const s of slots){
+      if(used[s])continue;
+      if(THIRD_SLOTS[s].includes(g)){used[s]=true;result[s]=g;if(bt(i+1))return true;used[s]=false;delete result[s];}
+    }
+    return false;
+  }
+  return bt(0)?result:null;
+}
+function renderThirdsPanel(){
+  const {best8,all}=computeBestThirds();
+  window.__bestThirds=new Set(best8.map(t=>t.group));
+  // ¿hay datos suficientes? (al menos los terceros con algún punto definido)
+  const anyData=all.some(t=>t.played>0);
+  const groupsOfThirds=best8.map(t=>t.group);
+  const assignment=assignThirds(groupsOfThirds); // slot->group
+  window.__thirdAssign=assignment; // usado por bracket
+  const panel=document.getElementById("thirdsPanel");
+  if(!anyData){
+    panel.innerHTML=`<h3>Mejores terceros</h3><p class="empty">Marca resultados de grupos para ver qué terceros clasifican.</p>`;
+    return;
+  }
+  let chips=all.map((t,i)=>{
+    const inTop8=i<8;
+    return `<span class="third-chip ${inTop8?'':'out'}">${i+1}. ${t.name} (${t.group}) · ${t.pts}p</span>`;
+  }).join("");
+  let warn = assignment ? "" : `<div class="warn">⚠ Con estos terceros no hay asignación válida de slots (empate ambiguo). Ajusta algún resultado para desempatar.</div>`;
+  panel.innerHTML=`<h3>Clasificación de terceros — pasan los 8 primeros</h3><div class="thirds-grid">${chips}</div>${warn}`;
+}
+
+/* ===== RESOLVER EQUIPOS DEL BRACKET ===== */
+function teamFromPos(code){ // "1A" "2C"
+  const pos=+code[0]-1, g=code[1];
+  const s=STAND[g];
+  return s[pos] ? s[pos].name : null;
+}
+function teamForSlot(slot){ // slot = lado a/b de R16
+  if(slot.t==="pos") return teamFromPos(slot.p);
+  // third: buscar qué grupo fue asignado a este partido
+  return null; // se resuelve en buildBracket con __thirdAssign por número de partido
+}
+
+/* ===== BRACKET ===== */
+let WINNERS={}; // m -> equipo ganador elegido
+function buildBracket(){
+  recomputeAllStandings();
+  renderThirdsPanel();
+  const assign=window.__thirdAssign||{};
+  // resolver equipos de cada partido de 16avos
+  const matchTeams={}; // m -> [teamA, teamB]
+  R16.forEach(p=>{
+    const ta = p.a.t==="pos"?teamFromPos(p.a.p):thirdTeam(p.m,assign);
+    const tb = p.b.t==="pos"?teamFromPos(p.b.p):thirdTeam(p.m,assign);
+    matchTeams[p.m]=[ta,tb];
+  });
+  // limpiar winners inválidos
+  WINNERS={};
+  // recoger selecciones del usuario desde STATE.adv (m -> "a"/"b")
+  function winnerOf(m){
+    const pick=STATE.adv[m];
+    const pair=matchTeams[m];
+    if(!pair)return null;
+    if(pick==="a")return pair[0];
+    if(pick==="b")return pair[1];
+    return null;
+  }
+  // resolver later rounds dependientes
+  LATER.forEach(p=>{
+    const wa=winnerByMatch(p.a,matchTeams), wb=winnerByMatch(p.b,matchTeams);
+    matchTeams[p.m]=[wa,wb];
+  });
+  function winnerByMatch(m,mt){
+    const pick=STATE.adv[m];const pair=mt[m];
+    if(!pair)return null;
+    if(pick==="a")return pair[0];if(pick==="b")return pair[1];return null;
+  }
+  // RENDER
+  const rounds=[
+    {size:16,ms:R16.map(p=>p.m)},
+    {size:8,ms:[89,90,91,92,93,94,95,96]},
+    {size:4,ms:[97,98,99,100]},
+    {size:2,ms:[101,102]},
+    {size:1,ms:[104]}
+  ];
+  const wrap=document.getElementById("bracket");wrap.innerHTML="";
+  rounds.forEach(rd=>{
+    const col=document.createElement("div");col.className="round";
+    col.innerHTML=`<h4>${ROUND_LABEL[rd.size]}</h4>`;
+    rd.ms.forEach(m=>{
+      const pair=matchTeams[m]||[null,null];
+      const tie=document.createElement("div");tie.className="tie";
+      tie.innerHTML=`<div class="tiehdr">Partido ${m}</div>`;
+      [["a",pair[0]],["b",pair[1]]].forEach(([side,team])=>{
+        const b=document.createElement("button");
+        b.textContent=team||"Por definir";
+        if(!team){b.className="placeholder";}
+        else{
+          b.className=STATE.adv[m]===side?"adv":"";
+          b.addEventListener("click",()=>{STATE.adv[m]=side;invalidateAfter(m);buildBracket();});
+        }
+        tie.appendChild(b);
+      });
+      col.appendChild(tie);
+    });
+    wrap.appendChild(col);
+  });
+  // campeón
+  const cc=document.createElement("div");cc.className="round";
+  const fpair=matchTeams[104]||[null,null];
+  const champ = STATE.adv[104]==="a"?fpair[0]:STATE.adv[104]==="b"?fpair[1]:null;
+  cc.innerHTML=`<h4>Campeón</h4><div class="champ-box"><div class="lbl">🏆 Tu campeón</div><div class="name">${champ||"—"}</div></div>`;
+  wrap.appendChild(cc);
+}
+function thirdTeam(matchNum,assign){
+  const g=assign?assign[matchNum]:null;
+  if(!g)return null;
+  const s=STAND[g];
+  return s[2]?s[2].name:null;
+}
+function invalidateAfter(m){
+  // si cambia un ganador, invalidar partidos que dependan de él (cadena LATER)
+  const deps=LATER.filter(p=>p.a===m||p.b===m).map(p=>p.m);
+  deps.forEach(d=>{delete STATE.adv[d];invalidateAfter(d);});
+}
+
+/* ===== REFRESH GLOBAL ===== */
+function refreshAll(){
+  recomputeAllStandings();
+  renderThirdsPanel(); // setea __bestThirds y __thirdAssign
+  renderGroupTables();
+  buildBracket();
+}
+
+/* ===== ALMACENAMIENTO ===== */
+function loadStore(){try{return JSON.parse(localStorage.getItem(STORE_KEY))||{};}catch(e){return{};}}
+function saveStore(o){localStorage.setItem(STORE_KEY,JSON.stringify(o));}
+function applyState(data){
+  STATE=data?JSON.parse(JSON.stringify(data)):{sig:{},adv:{}};
+  STATE.sig=STATE.sig||{};STATE.adv=STATE.adv||{};
+  document.querySelectorAll(".sigbox").forEach(renderSigBox);
+  refreshAll();
+}
+function clearAll(){STATE={sig:{},adv:{}};applyState(STATE);}
+
+/* ===== PARTICIPANTES ===== */
+function refreshPlayerSelect(){
+  const store=loadStore(),sel=document.getElementById("player"),cur=sel.value;
+  sel.innerHTML='<option value="">— Nuevo —</option>';
+  Object.keys(store).sort().forEach(n=>{const o=document.createElement("option");o.value=n;o.textContent=n;sel.appendChild(o);});
+  if([...sel.options].some(o=>o.value===cur))sel.value=cur;
+  document.getElementById("delbtn").style.display=sel.value?"inline-block":"none";
+}
+function renderSaved(){
+  const store=loadStore(),wrap=document.getElementById("savedwrap"),names=Object.keys(store);
+  if(!names.length){wrap.innerHTML='<p class="empty">Aún no hay pronósticos guardados. Sé el primero.</p>';return;}
+  let rows=names.sort().map(n=>{
+    const champPick=store[n].adv?.[104];
+    const gf=GL.filter(g=>FIXTURE.every((_,mi)=>store[n].sig?.[g+mi])).length;
+    // recomputar campeón rápido para mostrar
+    return `<tr><td><b>${n}</b></td><td class="champ">${champPick?'✓ definido':'—'}</td><td><span style="font-family:Space Mono,monospace">${gf}/12</span></td></tr>`;
+  }).join("");
+  wrap.innerHTML=`<table class="savedtbl"><thead><tr><th>Participante</th><th>Final</th><th>Grupos completos</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+/* ===== TOAST ===== */
+let tt;function showToast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2200);}
+
+/* ===== EVENTOS ===== */
+document.getElementById("player").addEventListener("change",e=>{
+  document.getElementById("delbtn").style.display=e.target.value?"inline-block":"none";
+  if(e.target.value)document.getElementById("newname").value="";
+});
+document.getElementById("loadbtn").addEventListener("click",()=>{
+  const n=document.getElementById("player").value;
+  if(!n){showToast("Elige un participante");return;}
+  applyState(loadStore()[n]);showToast(`Pronóstico de ${n} cargado`);
+});
+document.getElementById("savebtn").addEventListener("click",()=>{
+  const sel=document.getElementById("player"),typed=document.getElementById("newname").value.trim();
+  const n=typed||sel.value;
+  if(!n){showToast("Escribe tu nombre primero");return;}
+  const store=loadStore();store[n]=JSON.parse(JSON.stringify(STATE));saveStore(store);
+  document.getElementById("newname").value="";refreshPlayerSelect();
+  document.getElementById("player").value=n;document.getElementById("delbtn").style.display="inline-block";
+  renderSaved();showToast(`✓ Guardado para ${n}`);
+});
+document.getElementById("delbtn").addEventListener("click",()=>{
+  const n=document.getElementById("player").value;if(!n)return;
+  if(!confirm(`¿Borrar el pronóstico de ${n}?`))return;
+  const store=loadStore();delete store[n];saveStore(store);
+  refreshPlayerSelect();renderSaved();clearAll();showToast(`Borrado: ${n}`);
+});
+document.getElementById("clearbtn").addEventListener("click",clearAll);
+
+/* ===== INIT ===== */
+buildGroups();
+applyState(STATE);
+refreshPlayerSelect();
+renderSaved();
+</script>
+</body>
+</html>
